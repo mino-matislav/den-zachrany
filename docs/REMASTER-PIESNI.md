@@ -99,6 +99,27 @@ Oprava:
 
 Admin potvrdil, že opravu nepočuť.
 
+## Sykavky len v speve na úseku (pieseň 23, sloha 1, 10. 11. 2026)
+
+Príčina: v riedkom podklade bez výšok sykavky vyčnievali o 38 dB nad podklad (sloha 2: 30 dB, refrény 18 – 22 dB), hoci v samotnom speve boli rovnaké.
+
+1. Spev oddeľ cez `audio-separator` a model `UVR-MDX-NET-Inst_HQ_3.onnx`.
+2. Zmeraj vyčnievanie sykaviek (4,5 – 10 kHz) nad podkladom po častiach piesne a porovnaj so slohou 2.
+3. De-esser cez STFT len na speve a len na úseku: pásmo 4,3 – 11 kHz, prah p90 − 6 dB, pomer 0,6, najviac −8 dB, prechod 0,5 s.
+4. Výsledok = mix + (upravený spev − spev). Zvyšok piesne ostane zhodný do vzorky, over to porovnaním so starou verziou.
+5. Rovnaký master ako predtým. Adminovi pošli ukážky (0 / −5 dB / −8 dB). Vybral −8 dB.
+
+## Nejasná hláska v slove (pieseň 24, „smelo“ v 1. refréne, 20. 12. 2026)
+
+- Neznelú hlásku (s, š, f, ch) môžeš preniesť zo stopy spevu z iného refrénu, lebo nemá tón. Celé slovo nie, ak je refrén v inej tónine (pieseň 24: 2. refrén o celý tón vyššie).
+- Pieseň 24: „s“ z 2. refrénu (2:32,74 – 2:32,87) vložené do 1. refrénu (1:22,98 – 1:23,12), +2 dB voči pôvodnej stope (v mixe je ho inak menej počuť), prelínanie 10 a 12 ms.
+
+## Inštalácia a vzorkovacia frekvencia (pozor)
+
+- Torch inštaluj len verziu pre procesor: `pip install torch --index-url https://download.pytorch.org/whl/cpu`, až potom `audio-separator[cpu]` a `audioread`. Inak pip sťahuje vyše 3 GB knižníc pre grafické karty a zasekne sa.
+- `audio-separator` vracia stopy vždy v 44 100 Hz. Pri zdroji 48 kHz najprv preveď mix na 44 100 Hz (soxr) a pracuj v nej. Na konci preveď späť na natívnu frekvenciu zdroja. Inak sa stopy voči mixu rozídu a vznikne „druhý podklad“ (stalo sa 20. 12. 2026).
+- Pred skladaním over, že súčet stôp bez zmien dá pôvodný mix (rozdiel 0).
+
 ## Poučenia
 
 - Vnímaná hlasitosť ≠ LUFS. Jasnejší zvuk (1–4 kHz) znie hlasnejšie, hoci LUFS je rovnaké.

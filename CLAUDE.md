@@ -220,17 +220,18 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
 
 ### Krátke videá 9:16 (na neskôr)
 - 1080×1920, H.264, 25 fps, ~30 s.
-- Hudba výhradne z vlastných piesní.
+- Hudba nie je povinná. Ak je vo videu hudba, tak výhradne z vlastných piesní (pokyn Admina 29. 11. 2026).
 - Stavba: hák → 1–2 verše ECAV → záver s adresou webu.
+- Vo videu je vždy odkaz na slovenský web (den-zachrany.vercel.app) aj na anglický web (dayofrescue.com) (pokyn Admina 29. 11. 2026).
 - `zoompan` vždy s `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'`.
 - Nástroje: PIL + ffmpeg (zoompan, xfade, fade).
 - Grafika: prechod z krémovej do modrosivej, zlatá žiara, symbol ryby (ΙΧΘΥΣ, ako v logu webu; kríž sa už nepoužíva), vinetácia, jemné zrno, zlatý rám.
 
 ---
 
-## 7. Stav a otvorené úlohy (k 24. 11. 2026)
+## 7. Stav a otvorené úlohy (k 20. 12. 2026)
 
-- Na webe je 40 kapitol (všetky s audio modlitbou) a 23 piesní, ďalej úvodné slovo, Modlitba záchrany na domovskej stránke a stránka Podpora. Service worker v256, verify.js 700 kontrol (s VERIFY_AUDIO=1 735, upozornenia len pri modlitbách 34 – 38 mimo profilu – ženský hlas, vedomá výnimka). Admin si ešte sám skontroluje Search Console (indexovanie, sitemap) a pridá web do Bing Webmaster Tools. Vedomé výnimky kapitol 38 a 39 a podrobná história zmien po dňoch sú v `docs/LOG.md`. Pri každej dávke tam pridaj jeden riadok a tu aktualizuj len tento stav.
+- Na webe je 40 kapitol (všetky s audio modlitbou) a 24 piesní, ďalej úvodné slovo, Modlitba záchrany na domovskej stránke a stránka Podpora. Service worker v257, verify.js 704 kontrol (s VERIFY_AUDIO=1 740, upozornenia len pri modlitbách 34 – 38 mimo profilu – ženský hlas, vedomá výnimka). Admin si ešte sám skontroluje Search Console (indexovanie, sitemap) a pridá web do Bing Webmaster Tools. Vedomé výnimky kapitol 38 a 39 a podrobná história zmien po dňoch sú v `docs/LOG.md`. Pri každej dávke tam pridaj jeden riadok a tu aktualizuj len tento stav.
 - Všetky audioUrl modlitieb a piesní majú cache-bust `?v=N`. Pod prehrávačom Modlitby záchrany je riadok „Počúvaj a čítaj súčasne". V úvodnom texte domovskej stránky sú „Evanjelium spásy" a „Modlitbu záchrany" odkazy v rovnakom štýle ako odkazy pod Modlitbou záchrany (bežná farba, zlaté podčiarknutie; štýl priamo v index.html).
 - Sťahovanie MP3 funguje: kapitoly aj piesne majú tlačidlo na stiahnutie. Súbor sa sťahuje priamo z GitHubu (raw.githubusercontent.com), aby nezaťažoval prenos na Verceli.
 - **Odložené:**

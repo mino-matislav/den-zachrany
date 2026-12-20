@@ -2340,6 +2340,101 @@ const songData = {
         { text: "Z Neho aj vy ste v Kristovi Ježišovi, ktorého nám Boh učinil múdrosťou a spravodlivosťou a posvätením a vykúpením…", ref: "1. Korintským 1, 30 — ECAV" },
         { text: "…v ktorom sú skryté všetky poklady múdrosti a poznania.", ref: "Kolosenským 2, 3 — ECAV" }
         ]
+    },
+    "24": {
+        id: 24,
+        number: 24,
+        title: "Novou cestou",
+        subtitle: "Boh ťa hľadá a volá k slobode",
+        audioUrl: "assets/audio/songs/24-novou-cestou.mp3?v=1",
+        credit: "Text a hudobná produkcia © Deň Záchrany",
+        lyrics: [
+        {
+            type: "verse",
+            label: "Sloha 1",
+            lines: [
+                "Roztrhla sa opona",
+                "od vrchu dole.",
+                "Tou novou cestou",
+                "smieš kráčať hore."
+            ]
+        },
+        {
+            type: "verse",
+            label: "Sloha 2",
+            lines: [
+                "On chce prebývať",
+                "vo mne aj v tebe.",
+                "Pokoj rozdávať",
+                "vždy neochvejne."
+            ]
+        },
+        {
+            type: "bridge",
+            label: "Bridge",
+            lines: [
+                "Si preňho cenný,",
+                "nie si bezmenný.",
+                "Buď Jeho svetlom",
+                "obkolesený."
+            ]
+        },
+        {
+            type: "chorus",
+            label: "Refrén",
+            lines: [
+                "On ťa hľadá, On volá ťa,",
+                "On si ťa túži nájsť.",
+                "Svojou mocou obnoví ťa,",
+                "nenechaj Ho vonku stáť.",
+                "Povoláva nás k slobode,",
+                "zbavme sa otrockých pút.",
+                "Slovo Pravdu oznamuje,",
+                "do Jeho odpočinku smelo vstúp."
+            ]
+        },
+        {
+            type: "bridge",
+            label: "Bridge",
+            lines: [
+                "Si preňho cenný,",
+                "nie si bezmenný.",
+                "Buď Jeho svetlom",
+                "obkolesený."
+            ]
+        },
+        {
+            type: "chorus",
+            label: "Refrén",
+            lines: [
+                "On ťa hľadá, On volá ťa,",
+                "On si ťa túži nájsť.",
+                "Svojou mocou obnoví ťa,",
+                "nenechaj Ho vonku stáť.",
+                "Povoláva nás k slobode,",
+                "zbavme sa otrockých pút.",
+                "Slovo Pravdu oznamuje,",
+                "do Jeho odpočinku smelo vstúp."
+            ]
+        },
+        {
+            type: "verse",
+            label: "Záver",
+            lines: [
+                "Svojou mocou obnoví ťa,",
+                "do Jeho odpočinku smelo vstúp."
+            ]
+        }
+        ],
+        verses: [
+        { text: "A hľa, chrámová opona roztrhla sa na dvoje, od vrchu až do spodku…", ref: "Matúš 27, 51 — ECAV" },
+        { text: "Keďže teda, bratia, máme dôveru, že vojdeme do svätyne skrze krv Ježišovu touto novou a živou cestou, ktorú nám otvoril cez oponu, to jest cez vlastné telo…", ref: "Židom 10, 19–20 — ECAV" },
+        { text: "…aby Kristus prebýval vierou vo vašich srdciach…", ref: "Efezským 3, 17 — ECAV" },
+        { text: "Lebo Syn človeka prišiel hľadať a spasiť, čo bolo zahynulo.", ref: "Lukáš 19, 10 — ECAV" },
+        { text: "Kristus nás oslobodil k slobode. Stojte teda a nedajte sa zapriahnuť zase do jarma otroctva!", ref: "Galatským 5, 1 — ECAV" },
+        { text: "Ježiš mu riekol: Ja som cesta i pravda i život. Nik neprichádza k Otcovi, ak len nie skrze mňa.", ref: "Ján 14, 6 — ECAV" },
+        { text: "Lebo do odpočinku vchádzame my, veriaci…", ref: "Židom 4, 3 — ECAV" }
+        ]
     }
 };
 
@@ -2452,5 +2547,6 @@ const songList = [
 ,
     { id: 21, number: 21, title: "Ríši smrti nevydáš ma", subtitle: "Istota Božej ochrany a radosť z Jeho blízkosti" },
     { id: 22, number: 22, title: "Systém AI", subtitle: "Pravda, ktorá obstojí aj v dobe technológií" },
-    { id: 23, number: 23, title: "Božia Múdrosť", subtitle: "Múdrosť vzácnejšia než zlato a striebro" }
+    { id: 23, number: 23, title: "Božia Múdrosť", subtitle: "Múdrosť vzácnejšia než zlato a striebro" },
+    { id: 24, number: 24, title: "Novou cestou", subtitle: "Boh ťa hľadá a volá k slobode" }
 ];

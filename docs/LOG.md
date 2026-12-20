@@ -4,6 +4,7 @@ Podrobná história presunutá z CLAUDE.md (sekcia 7) 1. 11. 2026. Nové záznam
 
 ## Nové záznamy
 
+- 20. 12. 2026: nová pieseň 24 „Novou cestou“ (Suno, MP3 48 kHz; popisok „Boh ťa hľadá a volá k slobode“; 7 veršov ECAV, Lk 19, 10 a Jn 14, 6 sú aj v iných piesňach – Admin schválil). Audio: „s“ v slove „smelo“ v 1. refréne prenesené z 2. refrénu, spev +1,5 dB, basa +2,5 dB (stopy oddelené), tiché intro 0,96 s; −13,3 LUFS, −2,3 dBTP, 48 kHz, 320 kbps. docs/REMASTER-PIESNI.md: postupy zo 10. 11. a 20. 12. 2026. CLAUDE.md, krátke videá: odkaz na SK aj EN web, hudba nepovinná.
 - 24. 11. 2026: Podpora – medzera medzi odsekmi v kartách (`.support-card p + p`, štýl priamo v podpora.html, rovnako ako na EN webe); CLAUDE.md: na začiatku úlohy čítať nástenku mino-matislav/nastenka; sw v256.
 - 23. 11. 2026: hreflang sk/en na domovskej stránke, kapitoly.html, podpora.html a 40 kapitolách (anglická verzia dayofrescue.com, adresy v scripts/en-adresy.json, kontrola vo verify.js); CLAUDE.md: pravidlo o neobmedzenom prístupe na internet a opis EN verzie; sw v255.
 - 15. 11. 2026: Podpora – pod údaje o účte doplnený odsek „Dar je dobrovoľný a bezodplatný. Prijíma ho prevádzkovateľ, spoločnosť MILMAT s.r.o., …“ (schválené 11. 11.), nadpis „Na čo sa dary použijú“, v poďakovaní „príspevok“ → „dar“ (2×); sw v254.
