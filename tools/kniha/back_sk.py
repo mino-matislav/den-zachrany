@@ -2,7 +2,7 @@
 """Záverečná strana slovenskej knihy (A5, 300 dpi) — slovenské znenie zadnej obálky EN knihy.
 Dve podoby:
   out/gfx/back-sk.jpg       farebná (nočná modrá -> zlaté svitanie, ako predná obálka)
-  out/gfx/back-sk-tlac.jpg  čiernobiela na tlač (svetlá strana, ryba v odtieňoch sivej)
+  out/gfx/back-sk-tlac.jpg  svetlá na tlač (biele pozadie, zlatá ryba, farby ako vnútro tlačovej knihy)
 Riadky odsekov sa lámu vyvážene (bez osamelého slova na konci) a jednopísmenové
 predložky a spojky sa nikdy neocitnú na konci riadka."""
 import re
@@ -76,7 +76,8 @@ def render(print_mode):
     bul = [b for b in BUL_ALL if print_mode or "poznámky" not in b]
     if print_mode:
         img = np.full((H, W, 3), 255.0)
-        TXT, HEADC, ACC, SOFT = (31, 27, 22), (60, 52, 40), (110, 96, 72), (90, 82, 70)
+        # farby ako vnútro tlačovej knihy: text, tmavomodrá #2b2c33, zlatá #86611f, hnedosivá #4d4438
+        TXT, HEADC, ACC, SOFT = (31, 27, 22), (43, 44, 51), (134, 97, 31), (77, 68, 56)
     else:
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
         t = (y / H)[..., None]
@@ -105,10 +106,11 @@ def render(print_mode):
     fy = round(150 * S); c.alpha_composite(fm, (round(W / 2 - fm.width / 2), fy)); d = ImageDraw.Draw(c)
 
     yy = fy + fm.height + round(40 * S)
+    ORN = ACC if print_mode else HEADC           # ozdoby a odrážky: v tlači zlaté
     for i, l in enumerate(HEAD): ct(yy + i * round(122 * S), l, H1, HEADC)
     yy += round(300 * S); cx = W / 2
-    d.line([(cx - 280 * S, yy), (cx - 36 * S, yy)], fill=HEADC, width=3); d.line([(cx + 36 * S, yy), (cx + 280 * S, yy)], fill=HEADC, width=3)
-    q = 13 * S; d.polygon([(cx, yy - q), (cx + q, yy), (cx, yy + q), (cx - q, yy)], outline=HEADC, width=3)
+    d.line([(cx - 280 * S, yy), (cx - 36 * S, yy)], fill=ORN, width=3); d.line([(cx + 36 * S, yy), (cx + 280 * S, yy)], fill=ORN, width=3)
+    q = 13 * S; d.polygon([(cx, yy - q), (cx + q, yy), (cx, yy + q), (cx - q, yy)], outline=ORN, width=3)
     yy += round(60 * S)
     for p in (P1, P2):
         for l in wrap(d, p, B, MW): ct(yy, l, B, TXT); yy += LH
@@ -118,7 +120,7 @@ def render(print_mode):
     bw = max(d.textlength(l, font=B) for b in blines for l in b); lx = W / 2 - (bw + 40 * S) / 2 + 40 * S
     for b in blines:
         q = 10 * S; cy = yy + 31 * S
-        d.polygon([(lx - 26 * S - q, cy), (lx - 26 * S, cy - q), (lx - 26 * S + q, cy), (lx - 26 * S, cy + q)], fill=HEADC)
+        d.polygon([(lx - 26 * S - q, cy), (lx - 26 * S, cy - q), (lx - 26 * S + q, cy), (lx - 26 * S, cy + q)], fill=ORN)
         for l in b: d.text((lx, yy), l, font=B, fill=TXT); yy += LH
         yy += round(10 * S)
     bullets_end = yy
@@ -131,7 +133,7 @@ def render(print_mode):
     ct(web_y, WEB, WF, SOFT, sp=4 * S)
 
     out = GFX / ("back-sk-tlac.jpg" if print_mode else "back-sk.jpg")
-    im = c.convert("L") if print_mode else c.convert("RGB")
+    im = c.convert("RGB")
     im.save(out, quality=93, dpi=(300, 300))
     print(f"{out.name}: odrážky končia {bullets_end}, verš {round(vy)}–{round(vy + vh)}, web {web_y}")
 

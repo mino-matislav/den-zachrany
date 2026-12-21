@@ -12,7 +12,7 @@ import gfx
 HERE = Path(__file__).parent
 FONTS = HERE / "out" / "fonts" / "ttf"
 OUT = HERE / "out" / "gfx" / "cover-sk.jpg"
-OUT_TLAC = HERE / "out" / "gfx" / "cover-sk-tlac.jpg"     # svetlá čiernobiela verzia na tlač
+OUT_TLAC = HERE / "out" / "gfx" / "cover-sk-tlac.jpg"     # svetlá verzia na tlač (farby ako vnútro tlačovej knihy)
 MERGED = HERE / "out" / "fonts" / "merged"
 
 VERSE = "„Ajhľa, teraz je deň spasenia!“"          # 2. Korintským 6, 2 (Evanjelický preklad)
@@ -81,15 +81,17 @@ def main(print_mode=False):
             if shadow: d.text((xx + 3 * S, yy + 4 * S), txt, font=f, fill=shadow)
             d.text((xx, yy), txt, font=f, fill=fill)
 
-    gold, light, cream, navy = ((60, 52, 40), (90, 82, 70), (60, 52, 40), (31, 27, 22)) if print_mode else (GOLD, LIGHT, CREAM, NAVY)
+    # tlač: biele pozadie, farby ako na titulnej strane tlačovej knihy (zlatá #86611f, tmavomodrá #2b2c33, hnedosivá #4d4438)
+    gold, light, cream, navy = ((43, 44, 51), (134, 97, 31), (77, 68, 56), (134, 97, 31)) if print_mode else (GOLD, LIGHT, CREAM, NAVY)
+    orn = light if print_mode else gold          # ozdobná čiara pod názvom: v tlači zlatá
     ct(VY, VERSE, vf, light); ct(RY, REF, rf, light, sp=sp_ref)
     ct(TY, TITLE, tf, gold, shadow=None if print_mode else (10, 14, 24))
     ry = TY + 250 * 1.38 * S; cx = W / 2
-    d.line([(cx - 350 * S, ry), (cx - 40 * S, ry)], fill=gold, width=4); d.line([(cx + 40 * S, ry), (cx + 350 * S, ry)], fill=gold, width=4)
-    q = 16 * S; d.polygon([(cx, ry - q), (cx + q, ry), (cx, ry + q), (cx - q, ry)], outline=gold, width=4)
+    d.line([(cx - 350 * S, ry), (cx - 40 * S, ry)], fill=orn, width=4); d.line([(cx + 40 * S, ry), (cx + 350 * S, ry)], fill=orn, width=4)
+    q = 16 * S; d.polygon([(cx, ry - q), (cx + q, ry), (cx, ry + q), (cx - q, ry)], outline=orn, width=4)
     ct(ry + 80 * S, SUB[0], sf, cream); ct(ry + 192 * S, SUB[1], sf, cream)
     ct(round(2420 * S), AUTHOR, af, navy, sp=sp_aut)
-    (c.convert("L") if print_mode else c.convert("RGB")).save(OUT_TLAC if print_mode else OUT, quality=93, dpi=(300, 300))
+    c.convert("RGB").save(OUT_TLAC if print_mode else OUT, quality=93, dpi=(300, 300))
     print(f"{(OUT_TLAC if print_mode else OUT).name}: {W}x{H}; ryba zľava/sprava {fx + gx0}/{W - (fx + gx1 + 1)} px; "
           f"medzera nad/pod rybou {fy + gy0 - ref_bottom}/{title_top - (fy + gy1 + 1)} px")
 
