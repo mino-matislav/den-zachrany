@@ -11,6 +11,17 @@ else
   echo "UPOZORNENIE: autora commitov sa NEPODARILO nastaviť na pseudonym. Pred commitom ho nastav ručne a povedz to Adminovi."
 fi
 
+# Aj staré vlákno sa pri otvorení dozvie, že má starú kópiu. Nič nesťahuje ani nemaže, len upozorní.
+if timeout 30 git -C "$REPO_DIR" fetch -q origin main 2>/dev/null; then
+  if git -C "$REPO_DIR" merge-base --is-ancestor FETCH_HEAD HEAD; then
+    echo "Kópia je aktuálna s main."
+  else
+    echo "UPOZORNENIE: táto kópia je STARÁ. Pred prácou stiahni aktuálny main, znova prečítaj CLAUDE.md a nástenku. Nenahraté zmeny nemaž a povedz o nich Adminovi."
+  fi
+else
+  echo "UPOZORNENIE: aktuálnosť kópie sa nepodarilo overiť. Pred prácou stiahni aktuálny main."
+fi
+
 if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
   exit 0
 fi

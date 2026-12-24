@@ -386,6 +386,15 @@ console.log('\n[8b] Skryté údaje v MP3 (interpret, poznámka)');
   if (mp3.length && !zle.length) ok(`${mp3.length} MP3 bez cudzieho interpreta a bez poznámky`);
 }
 
+// ---------- 8c) Autor commitov ----------
+console.log('\n[8c] Autor commitov');
+{
+  let autor = '';
+  try { autor = execSync('git config user.name; git config user.email', { cwd: P('.'), encoding: 'utf8' }).trim().replace('\n', ' / '); } catch (e) {}
+  if (autor === 'mino-matislav / mino.matislav@gmail.com') ok('autor commitov je mino-matislav');
+  else bad(`autor commitov nie je mino-matislav (je „${autor}“)`);
+}
+
 // ---------- 9) Zvukový profil modlitieb (voliteľné: VERIFY_AUDIO=1) ----------
 // Porovná každú modlitbu so zvukovým štandardom z 12. 10. 2026 (vzory 8 a 9) a UPOZORNÍ (nezastaví deploy)
 // na pásmo mimo tolerancie alebo trvalý bzučiaci tón 4–15 kHz. Pomalé (ffmpeg na každý

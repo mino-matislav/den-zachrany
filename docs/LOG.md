@@ -4,6 +4,7 @@ Podrobná história presunutá z CLAUDE.md (sekcia 7) 1. 11. 2026. Nové záznam
 
 ## Nové záznamy
 
+- 24. 12. 2026 (2. dávka, len nástroje): verify.js – nová kontrola [8b] skrytých údajov v MP3 (interpret len Mino Matislav, bez poznámky) a [8c] autora commitov; session-start.sh pri otvorení úlohy upozorní na starú kópiu (nič nesťahuje ani nemaže). Obsah webu bez zmeny, sw ostáva v258.
 - 24. 12. 2026: pieseň 19 – úprava súboru, zvuk bez zmeny, ?v=6; CLAUDE.md: pravidlo o skrytých údajoch v MP3, pravidlá pre krátke videá (najprv návrh a schválenie, dĺžka do 3 min, skutočná príroda, odkazy na web len vo videách, ktoré propagujú Deň Záchrany; podklady k videám sú na súkromnej nástenke); sw v258.
 - 21. 12. 2026: kniha na tlač – predná a záverečná strana už nie sú čiernobiele, ale vo farbách vnútra tlačovej knihy (biele pozadie, zlatá ryba ΙΧΘΥΣ, zlatý verš a ozdoby, tmavomodrý názov a nadpis, zlatý „TÍM DŇA ZÁCHRANY“); tools/kniha/cover_sk.py a back_sk.py nahradené súbormi od Chatu (nástenka, odkaz 10). Farebná verzia a EPUB bez zmeny; check_pdf 0 nezhôd.
 - 20. 12. 2026: nová pieseň 24 „Novou cestou“ (Suno, MP3 48 kHz; popisok „Boh ťa hľadá a volá k slobode“; 7 veršov ECAV, Lk 19, 10 a Jn 14, 6 sú aj v iných piesňach – Admin schválil). Audio: „s“ v slove „smelo“ v 1. refréne prenesené z 2. refrénu, spev +1,5 dB, basa +2,5 dB (stopy oddelené), tiché intro 0,96 s; −13,3 LUFS, −2,3 dBTP, 48 kHz, 320 kbps. docs/REMASTER-PIESNI.md: postupy zo 10. 11. a 20. 12. 2026. CLAUDE.md, krátke videá: odkaz na SK aj EN web, hudba nepovinná.
