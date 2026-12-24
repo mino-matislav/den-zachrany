@@ -24,6 +24,7 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
 ## 1. Pracovný režim (záväzný)
 
 - Poradie práce: **analyzovať → navrhnúť → diskutovať → až po odsúhlasení tvoriť a nasadiť.** Netvoriť bez pokynu. Aktívne navrhuj vlastné zlepšenia.
+  - **Platí to aj vtedy, keď Admin napíše „urob“, „sprav“ alebo „skús niečo vymyslieť“** (pokyn Admina 24. 12. 2026, po porušení pri videu k piesni 24). Taká veta je zadanie na návrh, nie súhlas s tvorbou. Najprv predlož scenár alebo riešenia s odporúčaním, zisti, čo tam Admin chce mať, a čakaj na jeho výslovné schválenie návrhu.
 - **Zmeny kódu (JS, Python, HTML šablóny, skripty) vždy ukáž Adminovi ako diff pred pushom, aj keď napíše „nasaď“.** Slovo „nasaď“ sa týka textu, nie kódu (pokyn Admina 30. 10. 2026).
 - Príhovor, modlitbu, popisky piesní a výber veršov **nikdy nenasadiť bez toho, aby ich Admin videl a schválil v chate.** Platí aj pre dodatočné preformulovania. Drobné gramatické opravy mimo modlitby a príhovoru môžeš urobiť priamo, ale povedz o nich.
 - **Overovanie:** každé technické odporúčanie najprv over viackrát a z každej strany v oficiálnych zdrojoch. Týka sa to limitov služieb, podmienok používania, dopadov na web (prehrávač, service worker, cache) a dostupnosti z prostredia. Čo nie je overené, jasne označ ako neoverené. Keď niečo nevieš, povedz „neviem". Nehádaj a odhad nepodávaj ako fakt.
@@ -174,6 +175,8 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
 
 ## 6. Audio
 
+- **Skryté údaje v MP3 (pokyn Admina 24. 12. 2026):** pri každom novom alebo vymenenom MP3 skontroluj skryté údaje. Interpret smie byť len Mino Matislav, žiadna iná prezývka ani poznámka.
+
 ### Modlitby a úvodné slovo (hovorené slovo)
 - Hlasy modlitieb sú z ElevenLabs, nie je to hlas Admina.
 - Modlitby: **MP3 128 kbps, mono, 44,1 kHz**, ~−16,2 až −16,4 LUFS, špička ~−1,7 až −1,9 dBTP, tiché intro ~1 s (`adelay=1000`).
@@ -218,20 +221,25 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
 - Basy nechaj nedotknuté, pokiaľ Admin nepovie inak. Ak Admin povie, že verzia je finálna, **nič na nej nemeň**.
 - Remaster piesne cez rozdelenie na stopy: postup, nastavenia a moje zvukové preferencie sú v docs/REMASTER-PIESNI.md.
 
-### Krátke videá 9:16 (na neskôr)
-- 1080×1920, H.264, 25 fps, ~30 s.
-- Hudba nie je povinná. Ak je vo videu hudba, tak výhradne z vlastných piesní (pokyn Admina 29. 11. 2026).
-- Stavba: hák → 1–2 verše ECAV → záver s adresou webu.
-- Vo videu je vždy odkaz na slovenský web (den-zachrany.vercel.app) aj na anglický web (dayofrescue.com) (pokyn Admina 29. 11. 2026).
+### Krátke videá 9:16
+- Aktuálny stav, scenáre a skripty sú na súkromnej nástenke `mino-matislav/nastenka`, priečinok `den-zachrany/videa/` (najprv prečítaj `STAV.md`, na konci práce ho prepíš).
+- 1080×1920, H.264, AAC, 25 fps. Dĺžka podľa obsahu, najviac 3 minúty (rozhodnutie Admina 18. 12. 2026).
+- Hudba nie je povinná. Môže byť z Google Flow Music, vypočítaná skriptom alebo z vlastných piesní. O voľbe rozhoduje Admin pri každom videu. Admin nechce nikde uvádzať autora nahrávok (24. 12. 2026), preto pri vlastnej hudbe používať nahrávky nástrojov s licenciou CC0. Stiahnutú hudbu vždy očistiť od údajov v súbore (`-map_metadata -1`).
+- Vo videu, ktoré propaguje Deň Záchrany, je odkaz na slovenský web (den-zachrany.vercel.app) aj na anglický web (dayofrescue.com). Ostatné biblické videá Admina sú bez odkazov, nepripomínať ich (pokyn Admina 24. 12. 2026). Nikdy nápis „Zadarmo“.
+- Stavba propagačného videa webu: hák v prvých 2 s → čo divák na webe nájde (živý web v rámčeku mobilu; snímky cez Playwright headless len do dočasného priečinka) → 1–2 verše ECAV → koncová karta s adresami.
+- Texty, titulky a zábery webu kreslí kód (presná slovenská diakritika, jednopísmenové predložky nezalomiteľnou medzerou). Spodok obrazovky nechať voľný (tlačidlá TikToku).
+- Postup bez výnimky: 1. diskusia o scenári a o tom, čo tam Admin chce mať, 2. návrhy s odporúčaním (koncept, obraz, texty na obrazovke, verš, dĺžka), 3. schválenie Adminom, 4. niekoľko záberov na schválenie, 5. až potom celé video. Nič sa nezverejní bez súhlasu Admina.
+- Obraz (pokyn Admina 24. 12. 2026): žiadne kreslené rozprávkové motívy, „asi žiadne postavy“, určite nie pútnik či „biskup“ s palicou. Chce skutočné scenérie peknej prírody, letecké zábery a priblíženia.
+- MP4 do repozitára nedávať, posiela sa do chatu.
 - `zoompan` vždy s `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'`.
 - Nástroje: PIL + ffmpeg (zoompan, xfade, fade).
 - Grafika: prechod z krémovej do modrosivej, zlatá žiara, symbol ryby (ΙΧΘΥΣ, ako v logu webu; kríž sa už nepoužíva), vinetácia, jemné zrno, zlatý rám.
 
 ---
 
-## 7. Stav a otvorené úlohy (k 20. 12. 2026)
+## 7. Stav a otvorené úlohy (k 24. 12. 2026)
 
-- Na webe je 40 kapitol (všetky s audio modlitbou) a 24 piesní, ďalej úvodné slovo, Modlitba záchrany na domovskej stránke a stránka Podpora. Service worker v257, verify.js 704 kontrol (s VERIFY_AUDIO=1 740, upozornenia len pri modlitbách 34 – 38 mimo profilu – ženský hlas, vedomá výnimka). Admin si ešte sám skontroluje Search Console (indexovanie, sitemap) a pridá web do Bing Webmaster Tools. Vedomé výnimky kapitol 38 a 39 a podrobná história zmien po dňoch sú v `docs/LOG.md`. Pri každej dávke tam pridaj jeden riadok a tu aktualizuj len tento stav.
+- Na webe je 40 kapitol (všetky s audio modlitbou) a 24 piesní, ďalej úvodné slovo, Modlitba záchrany na domovskej stránke a stránka Podpora. Service worker v258, verify.js 704 kontrol (s VERIFY_AUDIO=1 740, upozornenia len pri modlitbách 34 – 38 mimo profilu – ženský hlas, vedomá výnimka). Admin si ešte sám skontroluje Search Console (indexovanie, sitemap) a pridá web do Bing Webmaster Tools. Vedomé výnimky kapitol 38 a 39 a podrobná história zmien po dňoch sú v `docs/LOG.md`. Pri každej dávke tam pridaj jeden riadok a tu aktualizuj len tento stav.
 - Všetky audioUrl modlitieb a piesní majú cache-bust `?v=N`. Pod prehrávačom Modlitby záchrany je riadok „Počúvaj a čítaj súčasne". V úvodnom texte domovskej stránky sú „Evanjelium spásy" a „Modlitbu záchrany" odkazy v rovnakom štýle ako odkazy pod Modlitbou záchrany (bežná farba, zlaté podčiarknutie; štýl priamo v index.html).
 - Sťahovanie MP3 funguje: kapitoly aj piesne majú tlačidlo na stiahnutie. Súbor sa sťahuje priamo z GitHubu (raw.githubusercontent.com), aby nezaťažoval prenos na Verceli.
 - **Odložené:**
@@ -244,7 +252,7 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
   - Overiť limity a podmienky raw.githubusercontent.com pre sťahovanie MP3 (zatiaľ neoverené). Pri výraznom raste návštevnosti presunúť sťahovanie MP3 napr. na GitHub Releases.
   - SEO: Search Console a Bing Webmaster Tools (robí Admin); odkazy z iných webov.
   - Vlastná doména.
-  - Krátke videá.
+  - Krátke videá: rozpracované, stav na súkromnej nástenke, `den-zachrany/videa/STAV.md`.
   - Exkluzívny obrázok pre darcov (bez zbierania e-mailov).
   - Stránka Podpora: vyjadrenie účtovníka k daňovému režimu príspevkov na účet s.r.o.
   - Workflow Kniha PDF: skripty bežia na Node 22 (podpora asi do jari 2027, presný dátum neoverený), potom prejsť na Node 24. Akcie sú checkout@v5, setup-node@v5, setup-python@v6 (Node 24); novšie verzie existujú (checkout v6, setup-node v6, setup-python v7), meniť ich netreba, kým nie je dôvod.
