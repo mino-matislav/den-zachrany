@@ -363,6 +363,29 @@ try {
   ok('ffprobe/ffmpeg nedostupné — kontrola nábehu preskočená');
 }
 
+// ---------- 8b) Skryté údaje v MP3 ----------
+// Interpret smie byť len Mino Matislav a poznámka musí byť prázdna (pokyn Admina 24. 12. 2026).
+// MP3 bez údajov je v poriadku.
+console.log('\n[8b] Skryté údaje v MP3 (interpret, poznámka)');
+{
+  let mp3 = [], zle = [];
+  try {
+    execSync('ffprobe -version', { stdio: 'pipe' });
+    mp3 = fs.readdirSync(P('assets/audio'), { recursive: true }).filter(f => f.endsWith('.mp3')).sort();
+  } catch (e) { ok('ffprobe nedostupné — skryté údaje MP3 preskočené'); }
+  for (const f of mp3) {
+    let tags = {};
+    try {
+      const out = execSync(`ffprobe -v error -show_entries format_tags -of json "${P('assets/audio/' + f)}"`, { encoding: 'utf8' });
+      for (const [k, v] of Object.entries(JSON.parse(out).format.tags || {})) tags[k.toLowerCase()] = v.trim();
+    } catch (e) { zle.push(`${f}: údaje sa nedali prečítať`); }
+    if (tags.artist && tags.artist !== 'Mino Matislav') zle.push(`${f}: interpret „${tags.artist}“`);
+    if (tags.comment) zle.push(`${f}: má poznámku`);
+  }
+  zle.forEach(z => bad(z));
+  if (mp3.length && !zle.length) ok(`${mp3.length} MP3 bez cudzieho interpreta a bez poznámky`);
+}
+
 // ---------- 9) Zvukový profil modlitieb (voliteľné: VERIFY_AUDIO=1) ----------
 // Porovná každú modlitbu so zvukovým štandardom z 12. 10. 2026 (vzory 8 a 9) a UPOZORNÍ (nezastaví deploy)
 // na pásmo mimo tolerancie alebo trvalý bzučiaci tón 4–15 kHz. Pomalé (ffmpeg na každý
