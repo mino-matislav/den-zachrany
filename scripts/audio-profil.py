@@ -12,15 +12,16 @@ import numpy as np
 BANDS = {'1-2k':(1000,2000),'2-3.5k':(2000,3500),'3.5-5k':(3500,5000),
          '5-8k':(5000,8000),'8-12k':(8000,12000)}
 TOL = 3.0  # dB
+TMP = f'/tmp/_ap{os.getpid()}.wav'  # vlastný súbor pre každý beh
 TONE_MAX = 6.5  # dB nad okolim: trvaly uzky ton 4-15 kHz = 'bzucanie' (stare bzuciace nahravky 7,0-7,8; zjednotene <= 5,8)
 VZORY = {'modlitba-8','modlitba-9'}  # vzorove modlitby (schvalil Admin), profil sa im nekontroluje
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUD = os.path.join(HERE, 'assets', 'audio')
 
 def profile(path):
-    subprocess.run(f"ffmpeg -y -i '{path}' -ar 44100 -ac 1 -c:a pcm_s16le /tmp/_ap.wav",
+    subprocess.run(f"ffmpeg -y -i '{path}' -ar 44100 -ac 1 -c:a pcm_s16le {TMP}",
                    shell=True, capture_output=True)
-    w=wave.open('/tmp/_ap.wav','rb'); sr=w.getframerate()
+    w=wave.open(TMP,'rb'); sr=w.getframerate()
     a=array.array('h'); a.frombytes(w.readframes(w.getnframes()))
     a=np.array([x/32768 for x in a]); n=len(a)
     S=np.abs(np.fft.rfft(a*np.hanning(n))); fr=np.fft.rfftfreq(n,1/sr)
@@ -31,8 +32,8 @@ def profile(path):
 
 def tone(path):
     # najsilnejsi trvaly uzky ton 4-15 kHz voci okoliu (len recove ramce), v dB
-    subprocess.run(f"ffmpeg -y -i '{path}' -ar 44100 -ac 1 -c:a pcm_s16le /tmp/_at.wav", shell=True, capture_output=True)
-    w=wave.open('/tmp/_at.wav','rb'); sr=w.getframerate()
+    subprocess.run(f"ffmpeg -y -i '{path}' -ar 44100 -ac 1 -c:a pcm_s16le {TMP}", shell=True, capture_output=True)
+    w=wave.open(TMP,'rb'); sr=w.getframerate()
     a=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16)/32768
     n=16384; f=np.fft.rfftfreq(n,1/sr); P=0; c=0
     for i in range(0,len(a)-n,n//2):
