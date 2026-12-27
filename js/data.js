@@ -1257,16 +1257,16 @@ prichádzam pred Tvoju tvár v mene Pána Ježiša Krista. Otváram pred Tebou s
 
 Priznávam Ti, že som tým staval svoj vlastný súd nad Tvoju milosť. Ďakujem Ti, že mi je aj toto v Kristovi už odpustené a že obeť Tvojho Syna na kríži stačí aj na to, čo si sám neviem odpustiť.
 
-Stojím dnes na pravde Tvojho Slova z 1. listu Jánovho 3, že Ty si väčší ako moje srdce. Keď ma moje vlastné myšlienky odsudzujú, rozhodujem sa veriť Tvojej pravde, a nie svojim pocitom.
+Stojím dnes na pravde Tvojho Slova z prvého listu Jánovho, že Ty si väčší ako moje srdce. Keď ma moje vlastné myšlienky odsudzujú, rozhodujem sa veriť Tvojej pravde, a nie svojim pocitom.
 
-Ďakujem Ti za slovo z Izaiáša 43, že Ty sám zotieraš priestupky a viac na ne nespomínaš. Ďakujem Ti, že v Kristovi Ježišovi už niet odsúdenia. Ani pre mňa.
+Ďakujem Ti za slovo z Izaiáša, že Ty sám zotieraš priestupky a viac na ne nespomínaš. Ďakujem Ti, že v Kristovi Ježišovi už niet odsúdenia. Ani pre mňa.
 
-A tak dnes prestávam byť svojím vlastným sudcom. Prepúšťam zo svojho vnútra hanbu, hnev na seba aj výčitky za minulosť. Skladám toto bremeno k Tvojim nohám a kráčam v slobode, do ktorej si ma povolal.
+A tak dnes prestávam byť svojím vlastným sudcom. Odkladám hanbu, hnev na seba aj výčitky za minulosť. Nechávam toto bremeno pri Tvojich nohách a kráčam v slobode, do ktorej si ma povolal.
 
-V mocnom mene Ježiša Krista.
+V mocnom mene Pána Ježiša Krista.
 
 Amen.`,
-        audioUrl: "assets/audio/modlitba-19.mp3?v=5",
+        audioUrl: "assets/audio/modlitba-19.mp3?v=6",
         hasAudio: true,
         illustrationRef: "prijatie-bozieho-odpustenia",
         tags: ["vina", "pochybnosti", "odpustenie", "prijatie", "sloboda"],

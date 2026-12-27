@@ -4,6 +4,7 @@ Podrobná história presunutá z CLAUDE.md (sekcia 7) 1. 11. 2026. Nové záznam
 
 ## Nové záznamy
 
+- 27. 12. 2026 (2. dávka): modlitba 19 – nová celá nahrávka (ElevenLabs v4, hlas Alex, štandard pre v4), ?v=6; text: „Odkladám hanbu…“, „Nechávam toto bremeno pri Tvojich nohách“, „V mocnom mene Pána Ježiša Krista.“, odkazy „z prvého listu Jánovho“ a „z Izaiáša“ bez čísel kapitol; zvuk schválil Admin sluchom; sw v260. Samostatne scripts/audio-profil.py: vlastný dočasný súbor pre každý beh.
 - 27. 12. 2026: modlitba 20 – nová celá nahrávka (ElevenLabs v4, hlas Alex), ?v=7; text: „V mene Pána Ježiša Krista.“ a „Otvor oči môjho srdca“ (bez „mi“). Zvuk: farba podľa 8 a 9, zjemnenie „i“, jemné vyrovnanie špičiek (acompressor −24 dB, 2:1), −16,4 LUFS; tesne mimo profilu (1–2 kHz −3,5, 5–8 kHz +3,1 dB), zvuk schválil Admin sluchom; sw v259.
 - 24. 12. 2026 (2. dávka, len nástroje): verify.js – nová kontrola [8b] skrytých údajov v MP3 (interpret len Mino Matislav, bez poznámky) a [8c] autora commitov; session-start.sh pri otvorení úlohy upozorní na starú kópiu (nič nesťahuje ani nemaže). Obsah webu bez zmeny, sw ostáva v258.
 - 24. 12. 2026: pieseň 19 – úprava súboru, zvuk bez zmeny, ?v=6; CLAUDE.md: pravidlo o skrytých údajoch v MP3, pravidlá pre krátke videá (najprv návrh a schválenie, dĺžka do 3 min, skutočná príroda, odkazy na web len vo videách, ktoré propagujú Deň Záchrany; podklady k videám sú na súkromnej nástenke); sw v258.
