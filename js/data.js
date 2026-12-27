@@ -1413,26 +1413,26 @@ A ty stojíš v Kristovi Ježišovi.`,
             { text: "Boh nám zaiste nedal ducha bojazlivosti, ale (ducha) moci, lásky a sebaovládania.", ref: "2. Timoteovi 1, 7" },
             { text: "Toto som vám povedal, aby ste mali pokoj vo mne. Na svete máte súženie, ale dúfajte, ja som premohol svet.", ref: "Ján 16, 33" }
         ],
-        prayer: `Drahý nebeský Otče, Všemohúci Bože,
+        prayer: `Drahý nebeský Otče, môj pevný Hrad,
 
-prichádzam pred Tvoju tvár v mene Pána Ježiša Krista.
+skrze Pána Ježiša Krista smiem k Tebe prísť so všetkým, čo ma znepokojuje.
 
-Vyznávam Ti, že som sa nejeden raz nechal vystrašiť tým, čo počujem a čítam o dianí vo svete. Moje srdce niekedy bije podľa správ namiesto podľa Tvojej pravdy.
+Vyznávam Ti, že som sa nejeden raz nechal vystrašiť tým, čo počujem a čítam o dianí vo svete. Moje srdce sa niekedy riadi správami viac než Tvojou pravdou.
 
 Ďakujem Ti, že si mi nedal ducha bojazlivosti, ale ducha moci, lásky a sebaovládania. Nemusím si tú silu vytvárať sám. Už som ju dostal od Teba.
 
 Ďakujem Ti, že Pán Ježiš premohol svet. Jeho víťazstvo je hotové a ja v Ňom dnes stojím.
 
-Nemusím vedieť, čo prinesie zajtrajší deň. Viem však, komu patrím.
+Neviem, čo prinesie zajtrajší deň. Viem však, komu patrím.
 
-Preto Ti dnes odovzdávam to, čoho sa bojím. Nepredstieram, že nič necítim. Skladám to na Teba, lebo Ty sa o mňa staráš.
+Preto Ti dnes odovzdávam to, čoho sa obávam. Nepredstieram, že nič necítim. Skladám to na Teba, lebo Ty sa o mňa staráš.
 
-Zostávam v pokoji, ktorý si mi dal, bez ohľadu na to, čo tento deň prinesie.
+V Kristovi mám pokoj, nech sa okolo mňa deje čokoľvek.
 
-V mocnom mene Ježiša Krista.
+V mene Pána Ježiša Krista, ktorý je nad všetkým.
 
 Amen.`,
-        audioUrl: "assets/audio/modlitba-21.mp3?v=5",
+        audioUrl: "assets/audio/modlitba-21.mp3?v=6",
         hasAudio: true,
         illustrationRef: "pokoj-ked-svet-kricí",
         tags: ["strach", "úzkosť", "neistota", "pokoj", "odvaha"],
