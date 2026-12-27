@@ -155,10 +155,9 @@ Opravený príhovor nesmie protirečiť modlitbe, ktorá ostáva. Pavlov pohľad
 Text meniť len spolu s nahrávkou. Pri kvalitnej nahrávke Admin nahrá len zmenenú vetu a vstrihne sa nepočuteľne, pri slabej nahrá celú modlitbu.
 - 2: „Rozhodujem sa odpočívať v tejto pravde a nedovoliť svojim ústam hovoriť slová ustarostenosti a porážky.“ → „Rozhodujem sa odpočívať v tejto pravde a strážiť svoje slová, aby vyjadrovali dôveru, nie ustarostenosť a porážku.“
 - 12: „Odmietam vstúpiť do dohody s klamstvom a odmietam ho vyznať za svoju identitu, lebo v Kristovi som nové stvorenie.“ → „Odmietam uveriť klamstvu a prijať ho za svoju identitu, lebo v Kristovi som nové stvorenie.“
-- ~~19, 20, 21~~ Hotové 27. 12. 2026 (nové nahrávky v4).
+- ~~19, 20, 21, 25~~ Hotové 27. 12. 2026 (nové nahrávky v4).
 - 23: „Vyhlasujem, že v Tebe už mám pokoj a víťazstvo, aj keď to ešte necítim.“ → „Držím sa pravdy, že v Tebe už mám pokoj a víťazstvo, aj keď to ešte necítim.“
 - 24: oslovenie „Drahý nebeský Otče, môj Vodca a moja Cesta,“ → „Drahý nebeský Otče, môj Vodca,“ a na začiatok nasledujúceho odseku „Prichádzam k Tebe skrze Pána Ježiša Krista.“
-- 25: „Keď mi Otec dal to najcennejšie, čo mal, viem, že mi dá aj to, čo dnes potrebujem na živobytie.“ → „Keď mi Otec dal to najcennejšie, čo mal, verím, že sa postará aj o to, čo dnes potrebujem.“
 - 26: „V mene Pána Ježiša vyhlasujem, že táto túžba nie je mojím pánom.“ → „V mene Pána Ježiša hovorím tejto túžbe nie, lebo nie je mojím pánom.“
 - 27: „Vyhlasujem, že nie som sám.“ → „Viem, že nie som sám.“
 - 33: „Tebe patrí chvála naveky.“ → „Skrze Tvojho Syna, Pána Ježiša Krista, Ti vzdávam chválu naveky.“ (rieši aj chýbajúceho Krista ako cestu k Otcovi)
