@@ -1348,16 +1348,16 @@ Vyznávam Ti, že som ho neraz otvoril a zase zavrel, lebo som mu nerozumel aleb
 
 Ďakujem Ti, že Písmo svedčí o Tvojom Synovi. Daj mi Ho v ňom vidieť. Nechcem len vedieť viac, chcem Ho poznať lepšie.
 
-Ďakujem Ti, že Tvoj Svätý Duch prebýva v mojom vnútri a je pri mne, keď čítam. Otvor mi oči môjho srdca, aby som rozumel tomu, čo mi chceš povedať dnes.
+Ďakujem Ti, že Tvoj Svätý Duch prebýva v mojom vnútri a je pri mne, keď čítam. Otvor oči môjho srdca, aby som rozumel tomu, čo mi chceš povedať dnes.
 
 Daj mi trpezlivosť s tým, čomu ešte nerozumiem. Nech nečítam preto, aby som si niečo odškrtol, ale preto, aby som bol s Tebou.
 
 Tvoje Slovo je živé. Nech koná vo mne.
 
-V mocnom mene Ježiša Krista.
+V mene Pána Ježiša Krista.
 
 Amen.`,
-        audioUrl: "assets/audio/modlitba-20.mp3?v=6",
+        audioUrl: "assets/audio/modlitba-20.mp3?v=7",
         hasAudio: true,
         illustrationRef: "ako-citat-bibliu",
         tags: ["neistota", "pochybnosti", "myšlienky", "vedenie", "istota"],

@@ -179,6 +179,7 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
 
 ### Modlitby a úvodné slovo (hovorené slovo)
 - Hlasy modlitieb sú z ElevenLabs, nie je to hlas Admina.
+- Keď ElevenLabs hlási preťaženie a generovanie schválené Adminom sa nespustí, skúšaj ho automaticky znova, kým sa nepodarí, a Admina sa nepýtaj (pokyn Admina 27. 12. 2026). Opakuj len vtedy, keď odpoveď výslovne hovorí, že sa nič nespustilo a neúčtovalo.
 - Modlitby: **MP3 128 kbps, mono, 44,1 kHz**, ~−16,2 až −16,4 LUFS, špička ~−1,7 až −1,9 dBTP, tiché intro ~1 s (`adelay=1000`).
 - Úvodné slovo `uvod-v3.mp3`: 48 kHz stereo, 160 kbps.
 - Postup: EQ → dvojpriechodový `loudnorm` cez WAV (`linear=true`) → **samostatný** `alimiter=limit=0.822:level=false` → dorovnanie na −16,4 LUFS.
@@ -193,7 +194,13 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
   5. Tiché intro ~1 s (`adelay=1000`), ak ho surová nahrávka nemá.
   Bez ďalších zásahov: žiadne `odstran-tony.py` ani `stlm-bzucanie.py`, iba ak Admin ohlási konkrétne miesto (vtedy len na danom úseku). Pred nasadením pošli Adminovi ukážky. Surové nahrávky z ElevenLabs si uchovaj v scratchpade počas úlohy, pôvodné verzie ostávajú v histórii gitu.
   **Ženský hlas** (prvý pri modlitbe 34, 27. 10. 2026): farbu podľa vzorov 8+9 ani zjemnenie „i“ nepoužívať, len hlasitosť −16,4 LUFS a tiché intro. Kontrola [9] ho hlási ako mimo profilu – je to vedomá výnimka.
-  Takto boli 14. 10. upravené modlitby 2, 3, 7, 11, 12, 13, 14, 15, 16, 17, 18, 22, 28 a Modlitba záchrany. Modlitby 1, 4, 5, 6, 10, 19, 20, 21, 23–27 ostávajú podľa štandardu z 12. 10. (farba 8+6, zárezy, stlmenie bzučania), surové nahrávky k nim nemáme; prerobia sa, keď Admin dodá surové MP3. Kontrola `VERIFY_AUDIO=1` (audio-profil.py) meria voči priemeru zjednotených modlitieb, tolerancia ±3 dB (vzory 8 a 9 sa nekontrolujú), a hlási trvalý bzučiaci tón nad 6,5 dB.
+  Takto boli 14. 10. upravené modlitby 2, 3, 7, 11, 12, 13, 14, 15, 16, 17, 18, 22, 28 a Modlitba záchrany. Modlitba 20 je od 27. 12. 2026 nahraná nanovo (ElevenLabs v4, hlas Alex) a upravená s vyrovnaním špičiek (štandard pre v4 nižšie). Modlitby 1, 4, 5, 6, 10, 19, 21, 23–27 ostávajú podľa štandardu z 12. 10. (farba 8+6, zárezy, stlmenie bzučania), surové nahrávky k nim nemáme; prerobia sa, keď Admin dodá surové MP3. Kontrola `VERIFY_AUDIO=1` (audio-profil.py) meria voči priemeru zjednotených modlitieb, tolerancia ±3 dB (vzory 8 a 9 sa nekontrolujú), a hlási trvalý bzučiaci tón nad 6,5 dB.
+- **Štandard pre nové modlitby s hlasom Alex, ElevenLabs v4 (rozhodnutie Admina 27. 12. 2026):** vzor na posluch je **modlitba 20**, aj pre tempo.
+  - Nahráva sa celá modlitba naraz so schváleným textom, cena sa Adminovi povie vopred. Len model eleven_v4.
+  - Text pre hlas: oslovenie ako samostatná veta s bodkou a bez značky (na webe ostáva čiarka), potom `[slowly]` na začiatku každého odseku, „Amen.“ samostatne.
+  - Úprava: kroky 1–3 štandardu zo 14. 10. (farba podľa 8 a 9, zjemnenie „i“), potom `acompressor=threshold=-24dB:ratio=2:attack=5:release=120:knee=6:makeup=1`, −16,4 LUFS s `alimiter=limit=0.80:level=false`, tiché intro 1 s.
+  - Kontrola je jednoduchá: prepis reči sedí s textom, hlasitosť a tiché intro sú v norme, a **o zvuku rozhoduje Adminovo ucho**. Upozornenie „mimo profilu“ v kontrole [9] je pri týchto nahrávkach len informácia, zvuk sa kvôli nemu nemení a Admina netreba zaťažovať číslami.
+  - Spolu s nahrávkou sa vždy mení text na webe. Stiahnutie MP3 aj kniha (PDF, tlač, EPUB) sa z toho aktualizujú samy; po nasadení to over.
 - Cieľový profil modlitieb (FFT, dB relatívne k telu hlasu 200–500 Hz, priemer modlitieb 6–9): 1–2 kHz −6,4; 2–3,5 kHz −8,3; 3,5–5 kHz −13,2; 5–8 kHz −18,4; 8–12 kHz −15,1; crest ~14,9; LRA ~3–4.
 - Cieľové hodnoty (dB relatívne k telu hlasu 200–500 Hz):
   - 2,5–4,5 kHz (sykavky š/ž/č) ≈ −11,5
@@ -237,18 +244,18 @@ Na začiatku úlohy si prečítaj nástenku v súkromnom repozitári `mino-matis
 
 ---
 
-## 7. Stav a otvorené úlohy (k 24. 12. 2026)
+## 7. Stav a otvorené úlohy (k 27. 12. 2026)
 
-- Na webe je 40 kapitol (všetky s audio modlitbou) a 24 piesní, ďalej úvodné slovo, Modlitba záchrany na domovskej stránke a stránka Podpora. Service worker v258, verify.js 706 kontrol (s VERIFY_AUDIO=1 742, upozornenia len pri modlitbách 34 – 38 mimo profilu – ženský hlas, vedomá výnimka). Admin si ešte sám skontroluje Search Console (indexovanie, sitemap) a pridá web do Bing Webmaster Tools. Vedomé výnimky kapitol 38 a 39 a podrobná história zmien po dňoch sú v `docs/LOG.md`. Pri každej dávke tam pridaj jeden riadok a tu aktualizuj len tento stav.
+- Na webe je 40 kapitol (všetky s audio modlitbou) a 24 piesní, ďalej úvodné slovo, Modlitba záchrany na domovskej stránke a stránka Podpora. Service worker v259, verify.js 706 kontrol (s VERIFY_AUDIO=1 741, upozornenia len pri modlitbách 34 – 38 mimo profilu – ženský hlas, vedomá výnimka, a pri modlitbe 20 – tesne mimo profilu, 1–2 kHz −3,5 a 5–8 kHz +3,1 dB, Admin zvuk schválil sluchom 27. 12. 2026). Admin si ešte sám skontroluje Search Console (indexovanie, sitemap) a pridá web do Bing Webmaster Tools. Vedomé výnimky kapitol 38 a 39 a podrobná história zmien po dňoch sú v `docs/LOG.md`. Pri každej dávke tam pridaj jeden riadok a tu aktualizuj len tento stav.
 - Všetky audioUrl modlitieb a piesní majú cache-bust `?v=N`. Pod prehrávačom Modlitby záchrany je riadok „Počúvaj a čítaj súčasne". V úvodnom texte domovskej stránky sú „Evanjelium spásy" a „Modlitbu záchrany" odkazy v rovnakom štýle ako odkazy pod Modlitbou záchrany (bežná farba, zlaté podčiarknutie; štýl priamo v index.html).
 - Sťahovanie MP3 funguje: kapitoly aj piesne majú tlačidlo na stiahnutie. Súbor sa sťahuje priamo z GitHubu (raw.githubusercontent.com), aby nezaťažoval prenos na Verceli.
 - **Odložené:**
-  - Fáza 2 opráv z kontroly anglického prekladu (8. 11. 2026): modlitby 2, 12, 19, 20, 21, 23, 24, 25, 26, 27, 33 – text meniť len spolu s novou nahrávkou (Admin nahrá zmenenú vetu, pri slabej nahrávke celú modlitbu). Zoznam zmien je v `docs/KONTROLA-TEXTOV.md`.
+  - Fáza 2 opráv z kontroly anglického prekladu (8. 11. 2026): modlitby 2, 12, 19, 21, 23, 24, 25, 26, 27, 33 – text meniť len spolu s novou nahrávkou (Admin nahrá zmenenú vetu, pri slabej nahrávke celú modlitbu). Zoznam zmien je v `docs/KONTROLA-TEXTOV.md`.
   - Oprava príhovoru 12 a drobnosti v 14 a modlitby na opravu pri novej nahrávke (33: chýba Kristus ako cesta k Otcovi): zoznam v `docs/KONTROLA-TEXTOV.md`. Príhovor 22 hotový 14. 10. (dĺžka ~1 190 slov je schválená výnimka).
   - Súvislé prehrávanie piesní (⏭/⏮, Media Session).
   - Skontrolovať verše všetkých piesní voči ECAV na biblia.sk (pieseň 9 mala 6 odlišných znení; zoznam rozdielov ukázať Adminovi, neopravovať samostatne).
   - Rozšírené sťahovanie – odľahčená verzia 192 kbps a text o voľnom nekomerčnom použití.
-  - Prerobiť modlitby 1, 4, 5, 6, 10, 19, 20, 21, 23–27 na štandard zo 14. 10. (treba surové MP3 z ElevenLabs).
+  - Prerobiť modlitby 1, 4, 5, 6, 10, 19, 21, 23–27 na štandard zo 14. 10. (treba surové MP3 z ElevenLabs).
   - Overiť limity a podmienky raw.githubusercontent.com pre sťahovanie MP3 (zatiaľ neoverené). Pri výraznom raste návštevnosti presunúť sťahovanie MP3 napr. na GitHub Releases.
   - SEO: Search Console a Bing Webmaster Tools (robí Admin); odkazy z iných webov.
   - Vlastná doména.

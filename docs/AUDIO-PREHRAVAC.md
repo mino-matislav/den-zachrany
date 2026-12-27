@@ -87,7 +87,7 @@ ffmpeg -i vstup.mp3 -af "adelay=960|960" -c:a libmp3lame -b:a 320k -write_xing 1
 
 | | Piesne | Modlitby / úvodné slovo |
 |---|---|---|
-| Formát | MP3 320 kbps **stereo** | MP3 192 kbps **mono** |
+| Formát | MP3 320 kbps **stereo** | MP3 128 kbps **mono** |
 | Vzorkovacia frekvencia | natívna zo zdroja | 44,1 kHz |
 | Loudness | ~**−13,4 LUFS** | ~**−16 LUFS** |
 | True peak | −1,0 až −1,4 dBTP | −1,7 až −1,9 dBTP |
@@ -191,7 +191,7 @@ ako energia pásma na celej stope:
 | 8–12 kHz | −15,1 | vzduch |
 
 Dynamika: **crest ~14,9 dB, LRA ~3–4 LU** (reč nesmie byť zlisovaná).
-Loudness: **−16,4 LUFS, −1,7 dBTP**, 192 kbps mono.
+Loudness: **−16,4 LUFS, −1,7 dBTP**, 128 kbps mono.
 
 ### Ako naň dostať novú/odchýlenú modlitbu
 
