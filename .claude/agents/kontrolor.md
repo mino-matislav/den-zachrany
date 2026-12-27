@@ -86,7 +86,7 @@ Texty: päť prechodov podľa `docs/KONTROLA-TEXTOV.md`:
 
 K tomu:
 - oslovenie modlitby samostatne v prvom odseku a končí čiarkou,
-- pri modlitbe k Otcovi je Kristus vyslovený ako cesta k Otcovi,
+- pri modlitbe k Otcovi je Kristus ako cesta k Otcovi zrejmý (stačí prirodzená zmienka),
 - žiadne „Odpusť mi" ani „očisti ma" (okrem kapitoly 1 a Modlitby záchrany),
 - neprosí sa o Ducha ani o to, čo veriaci už má,
 - „Pane Ježišu", „Pavel", genitív s dĺžňom,

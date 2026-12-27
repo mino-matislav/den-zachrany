@@ -2,7 +2,7 @@
    DEŇ ZÁCHRANY - Service Worker
    ============================================ */
 
-const CACHE_NAME = 'den-zachrany-v263';
+const CACHE_NAME = 'den-zachrany-v264';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
